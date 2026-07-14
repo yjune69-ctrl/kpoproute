@@ -1,0 +1,11 @@
+{
+  "name": "K-Pop Route20260715",
+  "description": "JuneEnt 자회사 kpop route의 미래지향적 K-Pop 아이돌 문화 체험 프로그램 소개 웹사이트",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

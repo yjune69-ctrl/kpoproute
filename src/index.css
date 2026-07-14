@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-bg: #f5f4ef; /* Grainy beige warm off-white */
+  --color-brand-dark: #0f0f0e; /* Deep rich brutalist black */
+  --color-brand-accent: #ff4d00; /* Energetic cyber orange */
+  --color-brand-lime: #b4ff00; /* Dynamic cyberpunk lime */
+  --color-brand-pink: #ff007a; /* Neon idol pink */
+}
+
+/* Custom global styles to enhance the futuristic brutalist design */
+@layer base {
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-dark);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  .grainy {
+    position: relative;
+  }
+  .grainy::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 99;
+  }
+  
+  /* Glowing grid for futuristic sections */
+  .glow-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(180, 255, 0, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(180, 255, 0, 0.05) 1px, transparent 1px);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-dark);
+  border: 2px solid var(--color-brand-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-accent);
+}
